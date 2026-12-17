@@ -27,8 +27,8 @@
             "type": "text/javascript",
             "exec": [
               "pm.test(\"HTTP status\", () => pm.response.to.have.status(201));",
-              "const data=pm.response.json();",
-              "pm.test(\"Order total and quantity\", () => {pm.expect(data.total).to.eql(800);pm.expect(data.quantity).to.eql(3);});"
+              "const orderResponse=pm.response.json();",
+              "pm.test(\"Order total and quantity\", () => {pm.expect(orderResponse.total).to.eql(800);pm.expect(orderResponse.quantity).to.eql(3);});"
             ]
           }
         }
@@ -57,8 +57,8 @@
             "type": "text/javascript",
             "exec": [
               "pm.test(\"HTTP status\", () => pm.response.to.have.status(201));",
-              "const data=pm.response.json();",
-              "pm.test(\"Order total and quantity\", () => {pm.expect(data.total).to.eql(1000);pm.expect(data.quantity).to.eql(4);});"
+              "const orderResponse=pm.response.json();",
+              "pm.test(\"Order total and quantity\", () => {pm.expect(orderResponse.total).to.eql(1000);pm.expect(orderResponse.quantity).to.eql(4);});"
             ]
           }
         }
@@ -87,8 +87,8 @@
             "type": "text/javascript",
             "exec": [
               "pm.test(\"HTTP status\", () => pm.response.to.have.status(201));",
-              "const data=pm.response.json();",
-              "pm.test(\"Order total and quantity\", () => {pm.expect(data.total).to.eql(2500);pm.expect(data.quantity).to.eql(10);});"
+              "const orderResponse=pm.response.json();",
+              "pm.test(\"Order total and quantity\", () => {pm.expect(orderResponse.total).to.eql(2500);pm.expect(orderResponse.quantity).to.eql(10);});"
             ]
           }
         }
@@ -117,8 +117,8 @@
             "type": "text/javascript",
             "exec": [
               "pm.test(\"HTTP status\", () => pm.response.to.have.status(422));",
-              "const data=pm.response.json();",
-              "pm.test(\"Validation error\", () => pm.expect(data.error).to.eql(\"invalid_quantity\"));"
+              "const orderResponse=pm.response.json();",
+              "pm.test(\"Validation error\", () => pm.expect(orderResponse.error).to.eql(\"invalid_quantity\"));"
             ]
           }
         }
@@ -147,8 +147,8 @@
             "type": "text/javascript",
             "exec": [
               "pm.test(\"HTTP status\", () => pm.response.to.have.status(422));",
-              "const data=pm.response.json();",
-              "pm.test(\"Validation error\", () => pm.expect(data.error).to.eql(\"invalid_quantity\"));"
+              "const orderResponse=pm.response.json();",
+              "pm.test(\"Validation error\", () => pm.expect(orderResponse.error).to.eql(\"invalid_quantity\"));"
             ]
           }
         }
@@ -177,8 +177,8 @@
             "type": "text/javascript",
             "exec": [
               "pm.test(\"HTTP status\", () => pm.response.to.have.status(422));",
-              "const data=pm.response.json();",
-              "pm.test(\"Validation error\", () => pm.expect(data.error).to.eql(\"invalid_quantity\"));"
+              "const orderResponse=pm.response.json();",
+              "pm.test(\"Validation error\", () => pm.expect(orderResponse.error).to.eql(\"invalid_quantity\"));"
             ]
           }
         }
