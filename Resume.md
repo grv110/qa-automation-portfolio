@@ -8,10 +8,10 @@ I test AI-powered web applications, from chatbot configuration and email schedul
 ### Software Quality Assurance Engineer · CV Infotech
 **August 2026 – Present**
 
-- Test chatbot conversations, voice calls, lead capture and email campaigns across web applications and third-party integrations.
-- Check email routing during mailbox warm-up and verify campaign limits, scheduling windows and follow-up rules.
-- Compare published pages with editor content and generation status. Inspect page titles, meta descriptions, Open Graph tags and structured data.
-- Document defects with reproduction steps, screenshots and expected results. Retest fixes and run regression checks on related workflows.
+- [**UltimaWriter.ai**](https://app.ultimawriter.ai/) — Test single and bulk article generation, local SEO pages and automated publishing from the editor to WordPress.
+- Verify published page titles, meta descriptions, Open Graph tags and structured data against the saved article settings.
+- [**UltimaBot.ai**](https://app.ultimabot.ai/) — Test chatbot and voice bot conversations, email routing, campaign schedules and follow-ups. Verify that captured lead details reach the connected CRM.
+- Write reproducible defect reports with screenshots and expected results. Retest fixes and run regression checks on related workflows.
 
 ### Data Analyst Intern · Internship Studio
 **November 2024 – February 2025**
