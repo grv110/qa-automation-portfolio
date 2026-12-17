@@ -3,14 +3,46 @@ on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
 jobs:
-  test:
+  tests:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 18
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install 'playwright>=1.48,<2'
-      - run: python -m playwright install --with-deps chromium
-      - run: python -m unittest discover -v
+      - name: Install test tools
+        run: |
+          python -m pip install 'playwright>=1.48,<2' 'pytest>=8,<10' allure-pytest
+          python -m playwright install --with-deps chromium firefox webkit
+          npm install --prefix "$RUNNER_TEMP/tools" newman@6 allure-commandline@2
+          echo "$RUNNER_TEMP/tools/node_modules/.bin" >> "$GITHUB_PATH"
+      - name: Python, database, chatbot and Chromium tests
+        run: python -m pytest -v --alluredir=results --junitxml=reports/core.xml
+      - name: Firefox and WebKit checkout
+        run: |
+          for browser in firefox webkit; do
+            BROWSER="$browser" python -m pytest -v test_checkout.py --alluredir=results --junitxml=reports/$browser.xml
+          done
+      - name: Generate Allure report
+        if: always()
+        run: allure generate results --clean --single-file -o reports/allure
+      - name: Newman and JMeter on the local fixture
+        run: |
+          python -c 'from test_orders import HTTPServer,Orders; s=HTTPServer(("127.0.0.1",8765),Orders); s.orders={}; s.serve_forever()' &
+          server=$!
+          trap 'kill $server' EXIT
+          curl --retry 5 --retry-connrefused -s http://127.0.0.1:8765/orders/1
+          newman run orders.postman_collection.json -r cli,json --reporter-json-export reports/newman.json
+          url=https://archive.apache.org/dist/jmeter/binaries/apache-jmeter-5.6.3.tgz
+          curl --retry 2 -fsSL "$url" -o apache-jmeter-5.6.3.tgz
+          curl -fsSL "$url.sha512" | awk '{print $1"  apache-jmeter-5.6.3.tgz"}' | sha512sum -c -
+          tar xzf apache-jmeter-5.6.3.tgz
+          apache-jmeter-5.6.3/bin/jmeter -n -t orders.jmx -l reports/orders.csv -e -o reports/jmeter
+          python -c 'import csv; rows=list(csv.DictReader(open("reports/orders.csv"))); assert len(rows)==10 and all(r["responseCode"]=="201" for r in rows)'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: QA-reports
+          path: reports/
+          retention-days: 14
