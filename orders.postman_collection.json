@@ -1,0 +1,188 @@
+{
+  "info": {
+    "name": "Local orders API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Below threshold",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://127.0.0.1:8765/orders",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"quantity\": 3}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\", () => pm.response.to.have.status(201));",
+              "const data=pm.response.json();",
+              "pm.test(\"Order total and quantity\", () => {pm.expect(data.total).to.eql(800);pm.expect(data.quantity).to.eql(3);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Free shipping",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://127.0.0.1:8765/orders",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"quantity\": 4}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\", () => pm.response.to.have.status(201));",
+              "const data=pm.response.json();",
+              "pm.test(\"Order total and quantity\", () => {pm.expect(data.total).to.eql(1000);pm.expect(data.quantity).to.eql(4);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Upper limit",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://127.0.0.1:8765/orders",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"quantity\": 10}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\", () => pm.response.to.have.status(201));",
+              "const data=pm.response.json();",
+              "pm.test(\"Order total and quantity\", () => {pm.expect(data.total).to.eql(2500);pm.expect(data.quantity).to.eql(10);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reject zero",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://127.0.0.1:8765/orders",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"quantity\": 0}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\", () => pm.response.to.have.status(422));",
+              "const data=pm.response.json();",
+              "pm.test(\"Validation error\", () => pm.expect(data.error).to.eql(\"invalid_quantity\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reject fraction",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://127.0.0.1:8765/orders",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"quantity\": 1.5}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\", () => pm.response.to.have.status(422));",
+              "const data=pm.response.json();",
+              "pm.test(\"Validation error\", () => pm.expect(data.error).to.eql(\"invalid_quantity\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Above limit",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://127.0.0.1:8765/orders",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"quantity\": 11}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\", () => pm.response.to.have.status(422));",
+              "const data=pm.response.json();",
+              "pm.test(\"Validation error\", () => pm.expect(data.error).to.eql(\"invalid_quantity\"));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
