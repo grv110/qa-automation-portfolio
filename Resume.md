@@ -1,5 +1,5 @@
 # Gaurav Kumar
-**Software Quality Assurance Engineer** · Gurugram, Haryana · [LinkedIn](https://www.linkedin.com/in/gaurav-kumar-a14050233/)
+**Software Quality Assurance Engineer** · Gurugram, Haryana · [LinkedIn](https://www.linkedin.com/in/gauravkumarqa/)
 
 I test AI-powered web applications, from chatbot configuration and email scheduling to content publishing. I combine manual testing with Python automation and SQL analysis.
 
@@ -23,7 +23,9 @@ Analyzed 20,000+ records using Python and PostgreSQL. Built Power BI dashboards 
 - **[Checkout regression tests](test_checkout.py)** — Five Playwright tests for shipping thresholds, quantity validation, email recovery, duplicate submissions and mobile checkout.
 - **[Order API tests](test_orders.py)** — Seven Python tests for order creation, retrieval, pricing and error responses. A boundary check detects an incorrect delivery charge on a ₹1,000 order.
 
-[Run both projects](README.md)
+- **[Chatbot and SQL checks](test_quality.py)** — Evaluated synthetic support replies and verified database constraints, rollback and totals.
+
+[Run the test suites](README.md)
 
 ## Skills
 
