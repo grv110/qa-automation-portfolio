@@ -54,7 +54,11 @@ class CheckoutTests(unittest.TestCase):
     def setUpClass(cls):
         runtime = sync_playwright().start()
         cls.addClassCleanup(runtime.stop)
-        cls.browser = runtime.chromium.launch(executable_path=os.getenv("CHROMIUM_PATH"))
+        engine = os.getenv("BROWSER", "chromium")
+        if engine not in ("chromium", "firefox", "webkit"):
+            raise ValueError("Use chromium, firefox or webkit")
+        path = os.getenv("CHROMIUM_PATH") if engine == "chromium" else None
+        cls.browser = getattr(runtime, engine).launch(executable_path=path)
         cls.addClassCleanup(cls.browser.close)
 
     def setUp(self):
