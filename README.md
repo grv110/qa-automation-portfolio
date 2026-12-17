@@ -1,24 +1,52 @@
 # QA automation portfolio
 
-Two Python test projects for the same checkout rules. The browser and API fixtures are independent, so a failed check can be traced to one layer. Both use synthetic data. No account, payment service or external shop is involved.
+[![QA checks](https://github.com/grv110/qa-automation-portfolio/actions/workflows/tests.yml/badge.svg)](https://github.com/grv110/qa-automation-portfolio/actions) · [Interactive examples](https://grv110.github.io/portfolio/#api) · [Resume](Resume.md)
 
-| Project | Test methods | What the checks cover |
-| --- | ---: | --- |
-| [Browser checkout](test_checkout.py) | 5 | Shipping thresholds, invalid quantities, email recovery, repeat submissions and a 360 px mobile checkout |
-| [Orders API](test_orders.py) | 7 | Creation, retrieval, distinct IDs, totals, invalid input, malformed JSON, media types and missing records |
+All fixtures use synthetic data. The API server binds only to loopback. No external app, account or payment service is involved.
 
-## Run locally
+| Suite | Scope |
+| --- | --- |
+| [Playwright checkout](test_checkout.py) | 5 tests repeated on Chromium, Firefox and WebKit for totals, email recovery, duplicate submissions, quantity limits and mobile layout |
+| [Python HTTP contracts](test_orders.py) | 7 tests for creation, retrieval, invalid payloads and shipping calculations |
+| [Chatbot and SQL](test_quality.py) | 5 synthetic reply checks plus 4 SQLite tests for constraints, transaction rollback and total reconciliation |
+| [Postman / Newman](orders.postman_collection.json) | 6 requests with status and response assertions |
+| [JMeter](orders.jmx) | 2 local users × 5 orders for a bounded smoke test, not a production benchmark |
 
-Use Python 3.10 or later. Run these commands from the repository root in an activated virtual environment.
+## Run the Python suites
+
+Use Python 3.12 in a virtual environment. From the repository root:
 
 ```sh
-python -m unittest test_orders -v
-python -m pip install "playwright>=1.48,<2"
-python -m playwright install chromium
-python -m unittest discover -v
+python -m pip install -r requirements.txt pytest allure-pytest
+python -m playwright install chromium firefox webkit
+python -m pytest -v --alluredir=results
+BROWSER=firefox python -m pytest -v test_checkout.py --alluredir=results
+BROWSER=webkit python -m pytest -v test_checkout.py --alluredir=results
 ```
 
-The API suite uses only the Python standard library. It starts a temporary loopback server on a free port for each test. The browser suite loads an embedded shop in a new Chromium context for each case. Set CHROMIUM_PATH to use a local Chromium executable instead.
+On Windows PowerShell, set the browser with `$env:BROWSER="firefox"` before the command. For the offline API, SQL and chatbot checks alone use `python -m unittest test_orders test_quality -v` without installing dependencies. The browser tests load an embedded HTML fixture.
+
+## Run the HTTP tools
+
+Start the disposable fixture in one terminal. The data disappears when the process exits.
+
+```sh
+python -c 'from test_orders import HTTPServer,Orders; s=HTTPServer(("127.0.0.1",8765),Orders); s.orders={}; s.serve_forever()'
+```
+
+In a second terminal with Node, Java and JMeter installed, run:
+
+```sh
+npx --yes newman@6 run orders.postman_collection.json
+jmeter -n -t orders.jmx -l orders.csv -e -o jmeter-report
+npx --yes --package=allure-commandline@2 allure generate results --clean --single-file -o allure-report
+```
+
+Stop the fixture with Ctrl+C. Use a fresh output path for each JMeter run.
+
+## Inspect CI evidence
+
+Open [QA checks](https://github.com/grv110/qa-automation-portfolio/actions/workflows/tests.yml) and select a completed run. Download **QA-reports**, unzip it, then open the Allure or JMeter index.html locally. The archive includes JUnit XML and Newman JSON when their steps finish. Artifacts expire after 14 days and may require a GitHub login.
 
 ## What should happen?
 
